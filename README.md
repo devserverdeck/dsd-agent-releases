@@ -6,7 +6,7 @@ Source code is maintained separately. Download the latest verified build from th
 
 ## Latest version
 
-Version: `2.15.84`
+Version: `2.15.85`
 
 Expected release assets:
 
@@ -112,7 +112,7 @@ Run the Agent once with a flag; it does its job and exits, and a running Agent p
 
 | Flag | What it does |
 | --- | --- |
-| `--allow=files\|commands\|secrets\|machine:on\|off`, `--allow-status` | The remote-access switches. |
+| `--allow=files\|commands\|secrets\|machine\|shell:on\|off`, `--allow-status` | The remote-access switches. |
 | `--allow=<class>:on --for=30m` | The switch turns itself off after that time (`m`, `h` or `d`). |
 | `--backup-folder=<path>` or `=off` | The one custom folder the web may send backups to. |
 | `--projects-folder=<path>` or `=off` | The main projects folder. |
@@ -127,6 +127,18 @@ Run the Agent once with a flag; it does its job and exits, and a running Agent p
 Settings for the Agent itself go in a `.env` file inside the data folder; from `2.15.58` a `.env` in the folder you start the Agent from is ignored. On Linux and macOS the data folder is readable only by your user.
 
 The security model is explained at https://devserverdeck.com/security.
+
+## Remote shell (as of `2.15.85`)
+
+A real terminal for a project, in the web dashboard and in the app: a shell in the project folder that tmux keeps alive on your PC, so closing the window or losing the connection does not end it, and re-opening shows the current screen.
+
+- **Who and what:** only the machine's owner can open it, it is end-to-end encrypted (the relay cannot read it), and it has its own switch, `shell`, which is OFF after updating. A shell gives full command-line access as the user the Agent runs as, so turn it on only while you need it.
+- **Turn it on:** tick **Allow remote shell (full command-line access to this PC)** in the Agent tray menu, or run the Agent once with `--allow=shell:on` (add `--for=30m` to switch it off by itself). `--allow-status` shows it.
+- **Where it works:** Linux and macOS Agents with tmux 3.2 or newer, and Windows Agents for projects that live inside WSL (a path like `\\wsl$\Ubuntu\home\you\app`), using the tmux inside that WSL distro (install tmux 3.2 or newer there; WSL2). Projects in ordinary Windows folders (`C:\...`) are not supported. A WSL distro that stops when idle ends its shells.
+- **Isolated:** the shell runs on its own tmux server (socket `dsd`), never touches your own tmux or `~/.tmux.conf`, and gets only a small whitelist of environment variables, so the Agent's token and keys are not visible in it.
+- **Attach at the PC:** `tmux -L dsd attach -t dsd-<project id>` (for WSL: `wsl -d <Distro> tmux -L dsd attach -t dsd-<project id>`); the Shell tab shows the exact line.
+- **End session** stops the shell and what runs in it; closing the window only detaches.
+- A project without a folder has no Shell tab. At most 5 shells are open per PC.
 
 ## Remote access switches: what your PC accepts (as of `2.15.57`)
 

@@ -1,6 +1,15 @@
 {
   "entries": [
     {
+      "version": "2.15.85",
+      "date": "2026-11-30",
+      "notes": [
+        "Remote shell: a real terminal for a project, in the web dashboard and in the app. tmux keeps it alive on your PC, so closing the window or losing the connection does not end it. It is end-to-end encrypted and only the machine's owner can open it. It is off until you turn on \"Allow remote shell\" in the tray menu, or run the Agent once with --allow=shell:on (add --for=30m to switch it off by itself). It needs tmux 3.2 or newer.",
+        "On Windows it works for projects that live in WSL, using the tmux inside that WSL distro. Projects in ordinary Windows folders are not supported.",
+        "The shell runs on its own tmux server and sees none of the Agent's own secrets. End session stops it; closing the window keeps it running."
+      ]
+    },
+    {
       "version": "2.15.84",
       "date": "2026-11-28",
       "notes": [
