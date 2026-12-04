@@ -1,6 +1,14 @@
 {
   "entries": [
     {
+      "version": "2.15.86",
+      "date": "2026-12-04",
+      "notes": [
+        "New Dev Server Deck logo on the tray icon and the Agent windows.",
+        "Clearer wording in Options: on Windows, the remote shell works only for projects that live in WSL."
+      ]
+    },
+    {
       "version": "2.15.85",
       "date": "2026-11-30",
       "notes": [
