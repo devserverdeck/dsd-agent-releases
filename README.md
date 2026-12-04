@@ -6,7 +6,7 @@ Source code is maintained separately. Download the latest verified build from th
 
 ## Latest version
 
-Version: `2.15.86`
+Version: `2.15.87`
 
 Expected release assets:
 
