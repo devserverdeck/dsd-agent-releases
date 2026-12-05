@@ -1,6 +1,16 @@
 {
   "entries": [
     {
+      "version": "2.15.88",
+      "date": "2026-12-05",
+      "notes": [
+        "Scan Active also finds local AI servers (llama-server, Ollama, KoboldCpp).",
+        "After a scan you can pick which of the other running ports to add as projects.",
+        "Python and PHP projects found by a scan are saved with the command they are really running.",
+        "Keys, tokens and passwords recognised in a command are replaced by <KEY>; fill them in before starting the project."
+      ]
+    },
+    {
       "version": "2.15.87",
       "date": "2026-12-04",
       "notes": [
