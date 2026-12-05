@@ -1,6 +1,16 @@
 {
   "entries": [
     {
+      "version": "2.15.89",
+      "date": "2026-12-05",
+      "notes": [
+        "Scan Active first lists the servers it finds, with name, folder and running command; only the ones you tick are saved.",
+        "Saving a port fills in the command, name and folder of the program that is running.",
+        "Servers running from temporary folders are not ticked in advance.",
+        "The Android app needs version 0.1.202 for the new list."
+      ]
+    },
+    {
       "version": "2.15.88",
       "date": "2026-12-05",
       "notes": [
