@@ -1,6 +1,17 @@
 {
   "entries": [
     {
+      "version": "2.15.90",
+      "date": "2026-12-07",
+      "notes": [
+        "Secrets vault (Pro): keep passwords and tokens in this PC's own credential store and use them in Quick Commands and Git commands as {{secrets.NAME}}. The value is saved once, never shown again, and filled in only when the command starts.",
+        "Passwords and tokens are hidden in Git output, command results, logs and what the AI model sees. A token typed into a Git address is moved out of the command line.",
+        "Configure project shows how this PC signs in to Git (credential helper, GitHub CLI or SSH key).",
+        "Team members cannot list, change or use the owner's secrets.",
+        "Needs Relay 1.2.198 and, for the new Secrets section on Android, app version 0.1.204."
+      ]
+    },
+    {
       "version": "2.15.89",
       "date": "2026-12-05",
       "notes": [
