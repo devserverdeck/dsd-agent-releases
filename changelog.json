@@ -1,6 +1,16 @@
 {
   "entries": [
     {
+      "version": "2.15.93",
+      "date": "2026-12-11",
+      "notes": [
+        "New: a Browser tab in Studio, next to your files. The page is shown by your PC, so you can open localhost, an address on your local network or any website, without a tunnel. Apps that refused to load in the old preview now work.",
+        "It is off until you turn it on at the PC: tray Options, \"Browser on this PC\", or --allow=browser:on. Owner only. Needs Chrome or Edge on that PC.",
+        "The preview that an AI model opens now appears in this tab.",
+        "The Android app does not have the Browser tab yet."
+      ]
+    },
+    {
       "version": "2.15.92",
       "date": "2026-12-11",
       "notes": [
