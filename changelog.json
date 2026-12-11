@@ -1,6 +1,14 @@
 {
   "entries": [
     {
+      "version": "2.15.92",
+      "date": "2026-12-11",
+      "notes": [
+        "Codex can now open the preview of your app inside Studio, instead of opening a browser on the PC. Start a new chat: conversations begun before this update do not get it.",
+        "On Android, app version 0.1.207 shows the preview step and adds an Open browser button."
+      ]
+    },
+    {
       "version": "2.15.91",
       "date": "2026-12-11",
       "notes": [
