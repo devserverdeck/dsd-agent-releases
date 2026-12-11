@@ -1,6 +1,17 @@
 {
   "entries": [
     {
+      "version": "2.15.94",
+      "date": "2026-12-11",
+      "notes": [
+        "Studio Browser tab: much less lag, and a fix for the view freezing for a few seconds.",
+        "Zoom with the - and + buttons, Ctrl and the mouse wheel, or Ctrl +, - and 0.",
+        "New: Ask about this page attaches a picture and the text of the page to your chat.",
+        "Closing Studio no longer closes the page. It waits on the PC for up to 12 hours; the X on the tab closes it.",
+        "Local https addresses (such as https://mkplus.local or a 192.168 address) now open even with a certificate the server made itself. Public websites with a bad certificate stay blocked."
+      ]
+    },
+    {
       "version": "2.15.93",
       "date": "2026-12-11",
       "notes": [
