@@ -1,6 +1,18 @@
 {
   "entries": [
     {
+      "version": "2.15.95",
+      "date": "2026-12-11",
+      "notes": [
+        "New: your AI can use the Studio Browser tab. It can open a page, read it, click and type. This works with Codex and with API models in Agent mode.",
+        "It opens and reads your own app (localhost and the project quick links) without asking. Any other address asks first, and every click or typing asks before it happens.",
+        "New: Take over makes the AI wait while you use the page yourself. Hand back lets it continue.",
+        "The AI never reads what is typed in a password field.",
+        "Needs the Browser on this PC switch to be on. For Codex, press New Chat once after updating.",
+        "The Android app does not have the Browser tab yet."
+      ]
+    },
+    {
       "version": "2.15.94",
       "date": "2026-12-11",
       "notes": [
