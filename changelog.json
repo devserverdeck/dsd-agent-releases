@@ -1,6 +1,15 @@
 {
   "entries": [
     {
+      "version": "2.15.91",
+      "date": "2026-12-11",
+      "notes": [
+        "In Studio, the AI model can open a preview of your running app, shown through the project's tunnel. Only you can start the tunnel.",
+        "Works with the API models in Agent and Plan modes. Codex is not supported yet.",
+        "On Android this needs app version 0.1.206."
+      ]
+    },
+    {
       "version": "2.15.90",
       "date": "2026-12-07",
       "notes": [
