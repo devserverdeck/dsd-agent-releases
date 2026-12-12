@@ -1,6 +1,13 @@
 {
   "entries": [
     {
+      "version": "2.15.98",
+      "date": "2026-12-12",
+      "notes": [
+        "The Agent now keeps a connection log on your PC: when it dropped offline, why, how long it lasted and how many retries failed. It is in connection-log.jsonl in the Agent data folder."
+      ]
+    },
+    {
       "version": "2.15.97",
       "date": "2026-12-12",
       "notes": [

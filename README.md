@@ -6,7 +6,7 @@ Source code is maintained separately. Download the latest verified build from th
 
 ## Latest version
 
-Version: `2.15.97`
+Version: `2.15.98`
 
 Expected release assets:
 
@@ -17,6 +17,10 @@ Expected release assets:
 **macOS support is coming soon.** There is no supported macOS download at the moment. Apple Silicon builds are paused pending a code-signing fix, and a macOS zip that may be attached to some releases is an unsupported preview.
 
 Release ZIPs are attached to GitHub Releases and are intentionally not committed to this repository.
+
+## Connection log (as of `2.15.98`)
+
+If a PC shows as offline, the Agent keeps the history in `connection-log.jsonl` in its data folder (`%APPDATA%\dev-server-deck` on Windows, `~/.dev-server-deck` on Linux): when it started and connected, why each connection dropped, how long it was offline, how many retries failed and when **Reconnect Now** was clicked. Read it before restarting the Agent. It stays under about 512 KB and never contains your Agent token.
 
 ## Start projects when the Agent starts (as of `2.15.52`)
 
