@@ -1,6 +1,14 @@
 {
   "entries": [
     {
+      "version": "2.15.96",
+      "date": "2026-12-12",
+      "notes": [
+        "Studio Browser tab: the page now has scrollbars, on the web and in the Android app (app 0.1.209), so you can see where you are on a long page.",
+        "The Android app has the Browser tab too, from app 0.1.208."
+      ]
+    },
+    {
       "version": "2.15.95",
       "date": "2026-12-11",
       "notes": [
