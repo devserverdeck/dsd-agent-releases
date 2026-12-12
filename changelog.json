@@ -1,6 +1,13 @@
 {
   "entries": [
     {
+      "version": "2.15.97",
+      "date": "2026-12-12",
+      "notes": [
+        "Studio Browser tab: less lag on a slow connection. The PC now sends lighter pictures and fewer at a time when your side is slow to receive them, so clicks do not wait behind them."
+      ]
+    },
+    {
       "version": "2.15.96",
       "date": "2026-12-12",
       "notes": [

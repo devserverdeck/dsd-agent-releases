@@ -6,7 +6,7 @@ Source code is maintained separately. Download the latest verified build from th
 
 ## Latest version
 
-Version: `2.15.96`
+Version: `2.15.97`
 
 Expected release assets:
 
@@ -127,6 +127,15 @@ Run the Agent once with a flag; it does its job and exits, and a running Agent p
 Settings for the Agent itself go in a `.env` file inside the data folder; from `2.15.58` a `.env` in the folder you start the Agent from is ignored. On Linux and macOS the data folder is readable only by your user.
 
 The security model is explained at https://devserverdeck.com/security.
+
+## Browser in Studio (as of `2.15.93`)
+
+Studio has a Browser tab, on the web and in the Android app (0.1.208 and later). The page is opened by the Chrome or Edge on your PC, so `localhost`, addresses on your network and any website work without a tunnel.
+
+- **Turn it on:** tick **Allow remote browser** in the Agent tray menu, or run the Agent once with `--allow=browser:on`. It is OFF by default, and only the machine's owner can use it.
+- **Use it:** open a page, click, type, scroll and zoom. **Ask about this page** attaches a picture and the text of the page to your chat. Closing Studio keeps the page on the PC for up to 12 hours.
+- **The AI can use it too (`2.15.95`):** it opens and reads your own app without asking, asks before going anywhere else, and asks before every click and every typing. It never reads what is typed in a password field. **Take over** makes it wait until you press Hand back.
+- **Scrollbars (`2.15.96`):** long pages show where you are.
 
 ## Remote shell (as of `2.15.85`)
 
