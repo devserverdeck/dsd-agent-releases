@@ -30,9 +30,9 @@ Turn on "Start this project when the Agent starts" in Configure Project (web or 
 
 Since `2.15.64` the first line of the tray menu has a coloured dot (green connected, amber while connecting, red when something is wrong), the menu has an **About...** window (what this program is, its version and who built it), and the Options window shows the PC's name at the top right ("PC: 4TUNE"), so it is clear which machine the switches belong to.
 
-The tray icon's right-click menu is short: Status, Version, Open Dashboard, Reconnect Now, a line saying how many of the four remote-access switches are on ("Remote access: 2 of 4", or "all off"), **Options...** and Quit. Everything else is in the Options window:
+The tray icon's right-click menu is short: Status, Version, Open Dashboard, Reconnect Now, a line saying how many of the six remote-access switches are on ("Remote access: 2 of 6", or "all off"), **Options...** and Quit. Everything else is in the Options window:
 
-- the four remote-access switches, each of which can be turned on for **30 minutes, 2 hours, 1 day or until you turn it off** (a switch that is already on can keep its current end time). A timed switch ends by itself, even if the Agent was stopped meanwhile;
+- the six remote-access switches, each of which can be turned on for **30 minutes, 2 hours, 1 day or until you turn it off** (a switch that is already on can keep its current end time). A timed switch ends by itself, even if the Agent was stopped meanwhile;
 - the main projects folder and the **backup folder** (Choose, Clear);
 - Start with Windows and Debug logging;
 - the WSL controls (Auto, On, Off, Shut down all WSL).
@@ -116,7 +116,7 @@ Run the Agent once with a flag; it does its job and exits, and a running Agent p
 
 | Flag | What it does |
 | --- | --- |
-| `--allow=files\|commands\|secrets\|machine\|shell:on\|off`, `--allow-status` | The remote-access switches. |
+| `--allow=files\|commands\|secrets\|machine\|shell\|browser:on\|off`, `--allow-status` | The remote-access switches. |
 | `--allow=<class>:on --for=30m` | The switch turns itself off after that time (`m`, `h` or `d`). |
 | `--backup-folder=<path>` or `=off` | The one custom folder the web may send backups to. |
 | `--projects-folder=<path>` or `=off` | The main projects folder. |
@@ -155,7 +155,7 @@ A real terminal for a project, in the web dashboard and in the app: a shell in t
 
 ## Remote access switches: what your PC accepts (as of `2.15.57`)
 
-Only Studio is end-to-end encrypted. Everything else you do remotely passes through our relay in readable form (over TLS), so from `2.15.57` the Agent itself refuses four kinds of remote request until someone at that PC turns them on. All four are OFF after updating:
+Only Studio is end-to-end encrypted. Everything else you do remotely passes through our relay in readable form (over TLS), so from `2.15.57` the Agent itself refuses these kinds of remote request until someone at that PC turns them on. There are six switches (`shell` since `2.15.85`, `browser` since `2.15.93`), all OFF until you turn them on:
 
 | Switch | What it allows |
 | --- | --- |
@@ -163,11 +163,13 @@ Only Studio is end-to-end encrypted. Everything else you do remotely passes thro
 | `commands` | Run scripts and the terminal, git commands, create or edit a project, custom tasks, skills, auto-approval |
 | `secrets` | Read or change `.env`, backups, project structure download, AI credentials, and where Git sends the source |
 | `machine` | Restart, shut down, kill a process, Docker actions |
+| `shell` | Open the remote shell, a full command line as the user the Agent runs as (owner only) |
+| `browser` | See and control a browser on this PC from Studio, including pages on its local network; your AI can use it too, asking before it clicks or types (owner only) |
 
 Starting and stopping projects you already set up, status, logs and tunnels need no switch.
 
 - **Windows / macOS:** right-click the Agent tray icon and tick the switch (for example **Allow remote commands**).
-- **Headless / VPS / Windows service:** run the Agent once with `--allow=commands:on` (also `files`, `secrets`, `machine`; `:off` to turn one back off). `--allow-status` lists them. `--file-browsing=on|off` from `2.15.54` still works and means `files`.
+- **Headless / VPS / Windows service:** run the Agent once with `--allow=commands:on` (also `files`, `secrets`, `machine`, `shell`, `browser`; `:off` to turn one back off). `--allow-status` lists them. `--file-browsing=on|off` from `2.15.54` still works and means `files`.
 - The switches are signed with a key in the system credential store. A file that was edited or copied from another PC reads as everything off, and nothing from the web, the app or our servers can change one.
 - Account, Machines (web) and Account, Agents (app) show each machine's switches and what was refused. A refusal says which switch is off and where to turn it on.
 - `--studio-fingerprint` prints the short fingerprint of the Studio identity key. Compare it with the one shown in Account: the browser and the app now keep their own copy of that key, because the cloud's copy is written by the relay.
