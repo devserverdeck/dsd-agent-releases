@@ -1,6 +1,17 @@
 {
   "entries": [
     {
+      "version": "2.15.99",
+      "date": "2026-12-14",
+      "notes": [
+        "See what file watching costs: a project with a heavy folder now says how many files it watches and about how much Agent memory that takes, and the dashboard shows the total for the PC. Details lists the biggest subfolders. In the Android app from 0.1.214.",
+        "You are warned when two projects watch the same or nested folders. Nothing is stopped or excluded for you.",
+        "Scan Active no longer adds a project by itself for a folder that an existing project already covers. You can still pick it from the list.",
+        "Fixed: a connection to the Relay that stopped answering could stay stuck, showing the PC as offline until a restart. The Agent now drops it and reconnects.",
+        "Deleting a project releases its file watches before the delete is confirmed."
+      ]
+    },
+    {
       "version": "2.15.98",
       "date": "2026-12-12",
       "notes": [

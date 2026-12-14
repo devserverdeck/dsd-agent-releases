@@ -6,7 +6,7 @@ Source code is maintained separately. Download the latest verified build from th
 
 ## Latest version
 
-Version: `2.15.98`
+Version: `2.15.99`
 
 Expected release assets:
 
@@ -17,6 +17,20 @@ Expected release assets:
 **macOS support is coming soon.** There is no supported macOS download at the moment. Apple Silicon builds are paused pending a code-signing fix, and a macOS zip that may be attached to some releases is an unsupported preview.
 
 Release ZIPs are attached to GitHub Releases and are intentionally not committed to this repository.
+
+## File watching cost (as of `2.15.99`)
+
+The Agent watches each project's files to show changes as they happen (`.git`, `node_modules`, `.next`, `dist`, `build`, `coverage`, `.cache`, `__pycache__` and virtual environments are skipped). The dashboard shows how many files each project watches, the biggest subfolders, the total for the PC, and a warning when projects watch the same or nested folders. The memory figure is an estimate: watched files and folders times about 5 KB on Linux or 9.5 KB on Windows, counted once per project that watches them.
+
+To check on Linux:
+
+```bash
+pid=$(pgrep -f DevServerDeckAgent | head -1)
+cat /proc/$pid/fdinfo/* 2>/dev/null | grep -c '^inotify wd:'   # folders and files watched by the system
+ps -o rss= -p $pid                                             # Agent memory in KB
+```
+
+Overlapping projects share the system watches, so this count does not drop when you delete a duplicate; the Agent's memory use does after a restart.
 
 ## Connection log (as of `2.15.98`)
 
