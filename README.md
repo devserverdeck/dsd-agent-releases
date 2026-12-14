@@ -6,7 +6,7 @@ Source code is maintained separately. Download the latest verified build from th
 
 ## Latest version
 
-Version: `2.15.99`
+Version: `2.15.100`
 
 Expected release assets:
 
@@ -18,9 +18,11 @@ Expected release assets:
 
 Release ZIPs are attached to GitHub Releases and are intentionally not committed to this repository.
 
-## File watching cost (as of `2.15.99`)
+## File watching cost (as of `2.15.100`)
 
-The Agent watches each project's files to show changes as they happen (`.git`, `node_modules`, `.next`, `dist`, `build`, `coverage`, `.cache`, `__pycache__` and virtual environments are skipped). The dashboard shows how many files each project watches, the biggest subfolders, the total for the PC, and a warning when projects watch the same or nested folders. The memory figure is an estimate: watched files and folders times about 5 KB on Linux or 9.5 KB on Windows, counted once per project that watches them.
+The Agent watches each project's files to show changes as they happen (`.git`, `node_modules`, `.next`, `dist`, `build`, `coverage`, `.cache`, `__pycache__` and virtual environments are skipped). The dashboard shows how many files each project watches, the biggest subfolders, the total for the PC, and a warning when projects watch the same or nested folders. The memory figure is an estimate (about 5.3 KB per file and 7.7 KB per folder on Linux, 9.5 KB per entry on Windows, counted once per project that watches them); the Agent's real memory and, on Linux, the system's watch count are shown beside it.
+
+The machine's owner can leave a folder out of watching, or switch watching off for a whole project. Only the automatic Git status update stops for what is left out. A folder left out is skipped by every project that reaches into it; a project set up on that folder itself still watches it. Memory is freed within a couple of minutes.
 
 To check on Linux:
 
@@ -30,7 +32,7 @@ cat /proc/$pid/fdinfo/* 2>/dev/null | grep -c '^inotify wd:'   # folders and fil
 ps -o rss= -p $pid                                             # Agent memory in KB
 ```
 
-Overlapping projects share the system watches, so this count does not drop when you delete a duplicate; the Agent's memory use does after a restart.
+Overlapping projects share the system watches, so this count does not drop when you delete a duplicate; the Agent's memory use does.
 
 ## Connection log (as of `2.15.98`)
 

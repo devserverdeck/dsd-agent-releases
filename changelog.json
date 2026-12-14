@@ -1,6 +1,14 @@
 {
   "entries": [
     {
+      "version": "2.15.100",
+      "date": "2026-12-14",
+      "notes": [
+        "Leave folders out of file watching, or a whole project: from the biggest subfolders or by typing a folder, each change confirmed first and undone with \"Watch again\". Only the automatic Git status update stops for what you leave out; its files stay available to Studio, AI and Git. Machine owner only; in the Android app from 0.1.216.",
+        "File watching figures are corrected: the memory estimate counts a folder as more than a file, figures taken while folders are still being read say so, and the Agent's real memory and system watch count are shown beside the estimate."
+      ]
+    },
+    {
       "version": "2.15.99",
       "date": "2026-12-14",
       "notes": [
