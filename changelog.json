@@ -1,6 +1,13 @@
 {
   "entries": [
     {
+      "version": "2.15.101",
+      "date": "2026-12-19",
+      "notes": [
+        "A Git access token you type for one push is now sent end-to-end encrypted, so the Relay cannot read it. It needs the \"secrets\" switch on at this PC and a paid plan. Use the web dashboard now, or the Android app once its next version is out; older Agents refuse it instead of sending it in the clear."
+      ]
+    },
+    {
       "version": "2.15.100",
       "date": "2026-12-14",
       "notes": [
