@@ -1,6 +1,14 @@
 {
   "entries": [
     {
+      "version": "2.15.102",
+      "date": "2026-12-19",
+      "notes": [
+        "The Git window can now switch branches: pick a branch from the list, check out one that only exists on the remote, or create a new one. With uncommitted changes it asks first (Cancel, Switch, or Stash and switch). It needs the \"commands\" switch on at this PC. The web dashboard has it now, the Android app in its next version.",
+        "A branch that was never pushed can now be pushed from the Git window: its commits are counted even though it has no upstream yet."
+      ]
+    },
+    {
       "version": "2.15.101",
       "date": "2026-12-19",
       "notes": [
